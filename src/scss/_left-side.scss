@@ -1,6 +1,34 @@
 @use "variables" as *;
 @use "animations";
 
+.counter-container {
+  position: relative;
+  padding: 0.5rem 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: $softGlowFromTop;
+    // transform: scaleY(-1);
+  }
+
+  .counter-display {
+    font-size: 1.5rem;
+    line-height: 1;
+    font-weight: bold;
+    // text-shadow: 2px 2px 4px rgba(101, 253, 116, 0.9);
+    text-wrap: wrap;
+
+    #counter {
+      word-break: keep-all;
+    }
+  }
+}
+
 #left-side {
   #stats {
     border-top: $frameBorder;
@@ -10,25 +38,19 @@
     z-index: 5;
     background-image: $softGlowFromTop;
     position: relative;
+    min-height: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
 
     p {
       margin: 0;
       font-size: 0.8rem;
     }
 
-    .counter-display {
-      font-size: 1.6rem;
-      line-height: 1;
-      font-weight: bold;
-      // text-shadow: 2px 2px 4px rgba(101, 253, 116, 0.9);
-      #counter {
-        word-break: break-all;
-      }
-    }
-
     .counter-display-mewnits {
       line-height: 1;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       margin-bottom: 0.5rem;
     }
 

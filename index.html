@@ -192,19 +192,36 @@
       </div>
     </header>
 
+    <div
+      class="counter-container"
+      style="
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      "
+    >
+      <p class="counter-display" style="margin: 0">
+        <span id="counter">0</span>
+      </p>
+      <p class="counter-display-mewnits" style="margin: 0; padding: 0">
+        Mewnits
+      </p>
+    </div>
+
     <main>
       <div id="left-side">
         <div id="stats">
-          <p class="counter-display"><span id="counter">0</span></p>
-          <p class="counter-display-mewnits">Mewnits</p>
-          <p class="rate-display">
-            <strong><span id="rate">0</span></strong>
-            <span style="font-size: 0.6rem">Mewnits/S</span>
-          </p>
-          <p class="click-rate-display">
-            <strong><span id="click-rate">1</span></strong>
-            <span style="font-size: 0.6rem">Mewnits/Click</span>
-          </p>
+          <div>
+            <p class="rate-display">
+              <strong><span id="rate">0</span></strong>
+              <span style="font-size: 0.6rem">Mewnits/S</span>
+            </p>
+            <p class="click-rate-display">
+              <strong><span id="click-rate">1</span></strong>
+              <span style="font-size: 0.6rem">Mewnits/Click</span>
+            </p>
+          </div>
           <button id="pause-resume">⏸️</button>
         </div>
         <div class="clicker-area">

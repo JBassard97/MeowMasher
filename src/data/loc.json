@@ -1,5 +1,5 @@
 {
-  "totalLOC": 13363,
+  "totalLOC": 13441,
   "langBreakdown": {
     ".sh": {
       "numOfFiles": 1,
@@ -19,7 +19,7 @@
     },
     ".html": {
       "numOfFiles": 2,
-      "loc": 1089
+      "loc": 1105
     },
     ".json": {
       "numOfFiles": 6,
@@ -27,11 +27,11 @@
     },
     ".css": {
       "numOfFiles": 1,
-      "loc": 1678
+      "loc": 1708
     },
     ".scss": {
       "numOfFiles": 10,
-      "loc": 1719
+      "loc": 1751
     }
   },
   "devLangBreakdown": {
@@ -53,7 +53,7 @@
     },
     ".html": {
       "numOfFiles": 2,
-      "loc": 1089
+      "loc": 1105
     },
     ".json": {
       "numOfFiles": 6,
@@ -61,7 +61,7 @@
     },
     ".scss": {
       "numOfFiles": 10,
-      "loc": 1719
+      "loc": 1751
     }
   },
   "prodLangBreakdown": {
@@ -71,7 +71,7 @@
     },
     ".html": {
       "numOfFiles": 2,
-      "loc": 1089
+      "loc": 1105
     },
     ".json": {
       "numOfFiles": 6,
@@ -79,7 +79,7 @@
     },
     ".css": {
       "numOfFiles": 1,
-      "loc": 1678
+      "loc": 1708
     }
   }
 }

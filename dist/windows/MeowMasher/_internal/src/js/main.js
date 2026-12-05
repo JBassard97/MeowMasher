@@ -14,7 +14,6 @@ import { setupClickHandler } from "./logic/handleClick.js";
 import { toggleGoldenPawMode } from "./effects/goldenPawMode.js";
 import { chooseWeighted } from "./logic/chooseWeighted.js";
 import { setLivingRoom } from "./effects/setLivingRoom.js";
-// import { upgradeObserver } from "./effects/upgradesIntersectionObserver.js";
 import { AudioList } from "./audio/audio.js";
 import { updateBiscuitEfficiency } from "./helpers/updateBiscuitEfficiency.js";
 import { updateBiscuitsDisplay } from "./helpers/updateBiscuitsDisplay.js";
@@ -22,9 +21,6 @@ import { $ } from "./helpers/$.js";
 import { D } from "./logic/decimalWrapper.js";
 import { formatNumber } from "./helpers/formatNumber.js";
 import { HapticsList } from "./effects/haptics.js";
-
-const mode = "prod";
-const devBonus = D(50000);
 
 document.addEventListener("DOMContentLoaded", async () => {
   const counterDisplay = $("#counter");
@@ -220,8 +216,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const mpsBonus = baseAutoRate.times(percent).floor();
 
     clickPower = baseClickPower.plus(tf).plus(mpsBonus);
-
-    if (mode === "dev") clickPower = clickPower.plus(devBonus);
 
     clickRateDisplay.textContent = formatNumber(clickPower);
   }
@@ -788,6 +782,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // ? OTHER THINGS THAT NEED TO RUN ON A 1S TIMER
   setInterval(() => {
     checkForAchievements(achievements, upgrades, subUpgrades);
+    // Leave this here
     const ownedUpgrades = upgrades.reduce((sum, u) => sum.plus(u.owned), D(0));
     $("#stats-total-upgrades-display").textContent =
       formatNumber(ownedUpgrades);

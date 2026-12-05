@@ -321,24 +321,16 @@ header .header-icons #achievements-icon svg:hover g path {
 #left-side #stats {
   border-top: 1px solid rgb(31, 53, 53);
   text-align: center;
-  padding: 0.5rem 1rem;
-  padding-bottom: 1rem;
   z-index: 5;
   background-image: radial-gradient(ellipse 80% 65% at top, rgba(255, 255, 255, 0.1921568627), rgba(208, 208, 208, 0.0392156863));
   position: relative;
   min-height: 45px;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
 }
 #left-side #stats p {
   margin: 0;
   font-size: 0.8rem;
-}
-#left-side #stats .counter-display-mewnits {
-  line-height: 1;
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
 }
 #left-side #stats .click-rate-display {
   line-height: 0.5rem;
@@ -1512,13 +1504,11 @@ header .header-icons #achievements-icon svg:hover g path {
 }
 
 .earned-achievements {
-  display: flex;
-  justify-content: space-evenly;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(25%, 1fr));
   gap: 0.4rem;
 }
 .earned-achievements .earned-achievement {
-  width: 25%;
   min-height: 80px;
   padding: 5px;
   border: 2px solid rgb(170, 166, 166);

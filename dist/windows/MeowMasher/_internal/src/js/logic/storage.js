@@ -61,7 +61,7 @@ export const getItem = (key) => {
 
 const setItem = (key, value) => {
   const v = String(value);
-  console.trace(`[STORAGE WRITE] ${key}: ${v}`);
+  // console.trace(`[STORAGE WRITE] ${key}: ${v}`);
   if (isDesktop()) {
     desktopCache = desktopCache || {};
     desktopCache[key] = v;
@@ -130,8 +130,10 @@ export const storage = {
   getCurrentFont: () => getItem("currentFont") || "Finger Paint",
   getIsMeowAudioOn: () => JSON.parse(getItem("isMeowAudioOn") ?? "true"),
   getIsSfxAudioOn: () => JSON.parse(getItem("isSfxAudioOn") ?? "true"),
+  getIsBgmAudioOn: () => JSON.parse(getItem("isBgmAudioOn") ?? "true"),
   getMeowAudioLevel: () => getItem("meowAudioLevel") || "5",
   getSfxAudioLevel: () => getItem("sfxAudioLevel") || "5",
+  getBgmAudioLevel: () => getItem("bgmAudioLevel") || "3",
   getIsInBiscuitsMode: () => JSON.parse(getItem("isInBiscuitsMode") ?? "false"),
   getNumberFormat: () => getItem("numberFormat") || "standard",
   getIsHapticsOn: () => JSON.parse(getItem("isHapticsOn") ?? "true"),
@@ -234,8 +236,10 @@ export const storage = {
   setCurrentFont: (fontName) => setItem("currentFont", fontName),
   setIsMeowAudioOn: (value) => setItem("isMeowAudioOn", JSON.stringify(value)),
   setIsSfxAudioOn: (value) => setItem("isSfxAudioOn", JSON.stringify(value)),
+  setIsBgmAudioOn: (value) => setItem("isBgmAudioOn", JSON.stringify(value)),
   setMeowAudioLevel: (level) => setItem("meowAudioLevel", level),
   setSfxAudioLevel: (level) => setItem("sfxAudioLevel", level),
+  setBgmAudioLevel: (level) => setItem("bgmAudioLevel", level),
   setIsHapticsOn: (value) => setItem("isHapticsOn", JSON.stringify(value)),
   setHapticsLevel: (level) => setItem("hapticsLevel", level),
 

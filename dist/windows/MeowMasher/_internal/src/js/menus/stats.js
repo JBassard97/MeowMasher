@@ -1,5 +1,5 @@
 import { computeYarnBonus } from "../bonuses/yarn.js";
-import { storage } from "../logic/storage.js";
+import { storage, getItem } from "../logic/storage.js";
 import { computeThousandFingers } from "../bonuses/thousandFingers.js";
 import { isDesktop } from "../logic/storage.js";
 import { isPaused } from "../helpers/isPaused.js";
@@ -38,17 +38,25 @@ const closeStatsDialog = document.getElementById("close-stats-dialog");
 
 statsIcon.addEventListener("click", () => {
   statsDialog.classList.add("active");
+  allUpgrades.forEach((u) => {
+    u.owned = storage.getUpgradeOwned(u.id); // Returns Decimal
+    u.multiplier = storage.getUpgradeMultiplier(u.id); // Returns Decimal
+    u.extraBonus = D(0);
+  });
   giveSpecificAchievement(6);
+  window.dispatchEvent(new Event("dialogueOpen"));
 });
 
 closeStatsDialog.addEventListener("click", () => {
   statsDialog.classList.remove("active");
+  window.dispatchEvent(new Event("dialogueClose"));
 });
 
 // Close dialog when clicking outside
 statsDialog.addEventListener("click", (e) => {
   if (e.target === statsDialog) {
     statsDialog.classList.remove("active");
+    window.dispatchEvent(new Event("dialogueClose"));
   }
 });
 
@@ -56,12 +64,21 @@ setInterval(() => {
   if (statsDialog && statsDialog.classList.contains("active")) {
     // --- numeric values using Decimals ---
     const base = storage.getClickPower(); // Already Decimal
-    const tf = storage.getThousandFingersBonus(); // Already Decimal
+    const tf = computeThousandFingers(allUpgrades, allSubUpgrades).total; // Already Decimal
     const percent = storage.getPercentOfMpsClickAdder(); // Regular number (small percentage)
     const mps = storage.getMewnitsPerSecond(); // Already Decimal
     const mpsBonus = mps.times(percent).floor();
 
     const totalClickPower = base.plus(tf).plus(mpsBonus);
+
+    console.log({
+      base: base.toString(),
+      mps: mps.toString(),
+      percent: percent,
+      mpsBonus: mpsBonus.toString(),
+      tf: tf.toString(),
+      totalClickPower: totalClickPower.toString(),
+    });
 
     // --- display basic stats ---
     document.getElementById("stats-lifetime-mewnits-display").textContent =
@@ -175,4 +192,25 @@ setInterval(() => {
     document.getElementById("stats-current-efficiency-display").textContent =
       formatNumber(storage.getBiscuitEfficiency());
   }
+
+  // --- Collectables ---
+  const ownedSubUpgrades = allSubUpgrades.filter(
+    (u) => getItem(`subUpgrade_${u.id}_owned`) === "true",
+  );
+
+  document.getElementById("stats-total-sub-upgrades-display").textContent =
+    `${formatNumber(ownedSubUpgrades.length)}/${formatNumber(allSubUpgrades.length)}`;
+
+  const ownedAchievements = achievements.filter(
+    (a) => getItem(`achievement_${a.id}_owned`) === "true",
+  );
+
+  document.getElementById("stats-total-achievements-display").textContent =
+    `${formatNumber(ownedAchievements.length)}/${formatNumber(achievements.length)}`;
+
+  document.getElementById("stats-total-cats-adopted-display").textContent =
+    formatNumber(storage.getAdoptedCatsNumber());
+
+  document.getElementById("stats-total-living-rooms-display").textContent =
+    formatNumber(storage.getNumberOfLivingRooms());
 }, 1000);

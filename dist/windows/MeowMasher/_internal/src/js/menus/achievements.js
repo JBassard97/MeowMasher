@@ -46,16 +46,19 @@ achievementsIcon.addEventListener("click", () => {
     achievementsContent.scrollTop = 0;
   });
   giveSpecificAchievement(7);
+  window.dispatchEvent(new Event("dialogueOpen"));
 });
 
 closeDialog.addEventListener("click", () => {
   achievementsDialog.classList.remove("active");
+  window.dispatchEvent(new Event("dialogueClose"));
 });
 
 // Close when clicking backdrop
 achievementsDialog.addEventListener("click", (e) => {
   if (e.target === achievementsDialog) {
     achievementsDialog.classList.remove("active");
+    window.dispatchEvent(new Event("dialogueClose"));
   }
 });
 
@@ -90,7 +93,7 @@ function renderEarnedAchievements() {
     outerDiv.style.animationDelay = `${i * 0.05}s`;
     const innerDiv = document.createElement("div");
     innerDiv.className = "earned-achievement-details";
-    innerDiv.innerHTML = `<p><strong>#${a.id}: ${a.name}</strong></p><p class="ach-desc">${a.desc}</p>`;
+    innerDiv.innerHTML = `<p><strong>${a.name}</strong></p>${a.icon ? `<img class="ach-icon" src='${a.icon}' alt='${a.name}'/>` : ""}<p class="ach-desc">${a.desc}</p>`;
     outerDiv.appendChild(innerDiv);
     earnedAchievementsContainer.appendChild(outerDiv);
   });
@@ -145,7 +148,6 @@ function renderOwnedSubUpgrades() {
           u,
           allUpgrades,
         )}</b></li>
-        <span id="id">ID: ${u.id}</span>
       </ul>
     `;
 

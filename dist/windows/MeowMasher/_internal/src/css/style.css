@@ -93,8 +93,20 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 0 1rem;
-  background-image: radial-gradient(ellipse 80% 65% at top, rgba(255, 255, 255, 0.1921568627), rgba(208, 208, 208, 0.0392156863));
+  border-bottom: 1px solid darkslategray;
   position: relative;
+  z-index: 1;
+}
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(ellipse 80% 65% at top, rgba(255, 255, 255, 0.1921568627), rgba(208, 208, 208, 0.0392156863));
+  transform: scaleY(-1);
+  z-index: -1;
 }
 header .toast {
   position: absolute;
@@ -283,31 +295,42 @@ header .header-icons #achievements-icon svg:hover g path {
     fill: lightblue;
   }
 }
+.counter-container {
+  position: relative;
+  padding: 0.5rem 0;
+}
+.counter-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(ellipse 80% 65% at top, rgba(255, 255, 255, 0.1921568627), rgba(208, 208, 208, 0.0392156863));
+}
+.counter-container .counter-display {
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: bold;
+  text-wrap: wrap;
+}
+.counter-container .counter-display #counter {
+  word-break: keep-all;
+}
+
 #left-side #stats {
   border-top: 1px solid rgb(31, 53, 53);
   text-align: center;
-  padding: 0.5rem 1rem;
-  padding-bottom: 1rem;
   z-index: 5;
   background-image: radial-gradient(ellipse 80% 65% at top, rgba(255, 255, 255, 0.1921568627), rgba(208, 208, 208, 0.0392156863));
   position: relative;
+  min-height: 45px;
+  display: flex;
+  flex-direction: column;
 }
 #left-side #stats p {
   margin: 0;
   font-size: 0.8rem;
-}
-#left-side #stats .counter-display {
-  font-size: 1.6rem;
-  line-height: 1;
-  font-weight: bold;
-}
-#left-side #stats .counter-display #counter {
-  word-break: break-all;
-}
-#left-side #stats .counter-display-mewnits {
-  line-height: 1;
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
 }
 #left-side #stats .click-rate-display {
   line-height: 0.5rem;
@@ -1481,13 +1504,11 @@ header .header-icons #achievements-icon svg:hover g path {
 }
 
 .earned-achievements {
-  display: flex;
-  justify-content: space-evenly;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(25%, 1fr));
+  gap: 0.4rem;
 }
 .earned-achievements .earned-achievement {
-  width: 43%;
   min-height: 80px;
   padding: 5px;
   border: 2px solid rgb(170, 166, 166);
@@ -1504,6 +1525,7 @@ header .header-icons #achievements-icon svg:hover g path {
   text-align: center;
 }
 .earned-achievements .earned-achievement .earned-achievement-details p strong {
+  font-size: 0.9rem;
   text-decoration: underline;
   margin-bottom: 10px;
 }
@@ -1511,8 +1533,12 @@ header .header-icons #achievements-icon svg:hover g path {
   margin-top: 5px;
   color: lightblue;
   font-style: italic;
-  font-size: 0.7rem;
-  opacity: 0.8;
+  font-size: 0.6rem;
+  opacity: 0.9;
+}
+.earned-achievements .earned-achievement .earned-achievement-details img.ach-icon {
+  max-height: 50px;
+  margin-top: 0.25rem;
 }
 
 .owned-ratio,
@@ -1629,10 +1655,13 @@ footer {
   text-align: center;
   font-size: 0.8rem;
   color: lightgray;
-  padding: 0 1rem;
+  padding: 0.5rem 1rem;
   background-image: radial-gradient(ellipse 80% 65% at top, rgba(255, 255, 255, 0.1921568627), rgba(208, 208, 208, 0.0392156863));
   display: flex;
   justify-content: space-between;
+}
+footer p {
+  margin: 0;
 }
 
 .loading-spinner {

@@ -33,25 +33,19 @@
   #stats {
     border-top: $frameBorder;
     text-align: center;
-    padding: 0.5rem 1rem;
-    padding-bottom: 1rem;
+    // padding: 0.5rem 1rem;
+    // padding-bottom: 1rem;
     z-index: 5;
     background-image: $softGlowFromTop;
     position: relative;
     min-height: 45px;
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
+    
 
     p {
       margin: 0;
       font-size: 0.8rem;
-    }
-
-    .counter-display-mewnits {
-      line-height: 1;
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
     }
 
     .click-rate-display {

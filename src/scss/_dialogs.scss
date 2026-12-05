@@ -441,12 +441,11 @@
 }
 
 .earned-achievements {
-  display: flex;
-  justify-content: space-evenly;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(25%, 1fr));
   gap: 0.4rem;
   .earned-achievement {
-    width: 25%;
+    // width: 25%;
     min-height: 80px;
     padding: 5px;
     border: 2px solid rgb(170, 166, 166);
